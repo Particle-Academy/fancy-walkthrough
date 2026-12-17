@@ -879,7 +879,7 @@ function DefaultCard({
   const progress = labels.progress.replace("{current}", String(index + 1)).replace("{total}", String(total));
 
   return (
-    <Card variant="elevated" padding="md" className={["bg-white dark:bg-zinc-900", className].filter(Boolean).join(" ")}>
+    <Card variant="elevated" padding="md" className={["bg-white dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]", className].filter(Boolean).join(" ")}>
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-4">
           <Text as="span" size="xs" color="muted" data-walkthrough-progress="">
