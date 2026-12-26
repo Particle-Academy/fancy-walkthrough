@@ -33,6 +33,15 @@ import { Spotlight } from "./Spotlight";
 import { defaultStorage, type WalkthroughProgress, type WalkthroughStorage } from "./storage";
 import type { WalkthroughDocument, WalkthroughEvent, WalkthroughStep } from "./types";
 
+/**
+ * The Next button's indigo, read through the kit's accent scale so a theme can
+ * restyle it. react-fancy's `accent` intent is violet, which would change the
+ * default. Every colour the plain Button paints is named here, hover included,
+ * so none of it shows through.
+ */
+const nextButton =
+  "bg-[color:var(--fancy-p-accent-500,var(--color-indigo-500))] text-white border-[color:var(--fancy-p-accent-600,var(--color-indigo-600))] hover:bg-[color:var(--fancy-p-accent-600,var(--color-indigo-600))] hover:border-[color:var(--fancy-p-accent-600,var(--color-indigo-600))] dark:bg-[color:var(--fancy-p-accent-600,var(--color-indigo-600))] dark:text-white dark:border-[color:var(--fancy-p-accent-500,var(--color-indigo-500))] dark:hover:bg-[color:var(--fancy-p-accent-500,var(--color-indigo-500))] dark:hover:border-[color:var(--fancy-p-accent-500,var(--color-indigo-500))]";
+
 /** Words the default card uses. Every one is replaceable. */
 export interface WalkthroughLabels {
   next: string;
@@ -934,7 +943,7 @@ function DefaultCard({
           </Button>
         )}
         {advance === "next" && (
-          <Button size="sm" color="indigo" onClick={next} data-walkthrough-action="next">
+          <Button size="sm" className={nextButton} onClick={next} data-walkthrough-action="next">
             {isLast ? labels.done : labels.next}
           </Button>
         )}
