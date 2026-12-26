@@ -11,6 +11,8 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+
 ### Changed
 
 - **The Next button reads the kit's accent scale.** It was a fixed indigo. It now reads `--fancy-p-accent-500` and `--fancy-p-accent-600`, with the same indigo as the fallback; its label stays white. **What to do:** normally nothing. With no token set every colour is the same, in light and dark. If your app already sets these tokens, look at a tour once after upgrading.
