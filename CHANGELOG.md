@@ -11,6 +11,12 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-28
+
+### Fixed
+
+- **A long step scrolls inside its card, and Back and Next stay in view.** The card had no height limit, so in a small window its buttons could be outside the window. **What to do:** nothing, unless you draw the card yourself with `renderStep`: then your card sets its own height.
+
 ## [0.6.0] - 2026-12-26
 
 ### Changed

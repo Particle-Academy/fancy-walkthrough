@@ -56,6 +56,22 @@ const click = (el: Element | null) => {
   });
 };
 
+describe("a step taller than the window", () => {
+  const tall: WalkthroughStep[] = [{ id: "long", title: "Long", body: "word ".repeat(2000) }];
+
+  it("scrolls its text and keeps the buttons outside the scroller", () => {
+    render(<App steps={tall} />);
+    const scroller = document.querySelector<HTMLElement>("[data-walkthrough-scroll]")!;
+    expect(scroller.style.overflowY).toBe("auto");
+    expect(scroller.style.minHeight).toBe("0px");
+    expect(scroller.querySelector("[data-walkthrough-body]")).not.toBeNull();
+    expect(scroller.contains(action("next"))).toBe(false);
+    const frame = scroller.parentElement!;
+    expect(frame.style.maxHeight).toBe("calc(100vh - 2rem)");
+    expect(frame.style.display).toBe("flex");
+  });
+});
+
 const last = <T,>(list: T[]): T | undefined => list[list.length - 1];
 
 const STEPS: WalkthroughStep[] = [

@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import {
@@ -871,6 +872,10 @@ function WalkthroughOverlay({
   );
 }
 
+// Never taller than the window: the text scrolls and Back / Next stay in view.
+const cardFrame: CSSProperties = { display: "flex", flexDirection: "column", maxHeight: "calc(100vh - 2rem)" };
+const cardScroll: CSSProperties = { minHeight: 0, overflowY: "auto", overscrollBehavior: "contain" };
+
 function DefaultCard({
   context,
   titleId,
@@ -888,8 +893,8 @@ function DefaultCard({
   const progress = labels.progress.replace("{current}", String(index + 1)).replace("{total}", String(total));
 
   return (
-    <Card variant="elevated" padding="md" className={["bg-white dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]", className].filter(Boolean).join(" ")}>
-      <div className="flex flex-col gap-2">
+    <Card variant="elevated" padding="md" className={["bg-white dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]", className].filter(Boolean).join(" ")} style={cardFrame}>
+      <div className="flex flex-col gap-2" data-walkthrough-scroll="" style={cardScroll}>
         <div className="flex items-center justify-between gap-4">
           <Text as="span" size="xs" color="muted" data-walkthrough-progress="">
             {progress}
@@ -936,7 +941,7 @@ function DefaultCard({
           </Text>
         )}
       </div>
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex shrink-0 items-center justify-end gap-2">
         {canGoBack && (
           <Button variant="ghost" size="sm" onClick={back} data-walkthrough-action="back">
             {labels.back}
